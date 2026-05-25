@@ -1,0 +1,414 @@
+/* ===== BASE STYLING (Task 6.1) ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+}
+
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+main {
+    flex: 1;
+    padding: 2rem;
+}
+
+footer {
+    background: #f5f5f5;
+    color: #666;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #555;
+}
+
+/* ===== LAYOUT UTILITIES ===== */
+.calculator-section {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 2rem;
+    align-items: start;
+}
+
+.calculator-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ===== FORM STYLING (Task 6.2) ===== */
+.calculator-form {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 2rem;
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+}
+
+legend {
+    width: 100%;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #667eea;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+input[type="text"],
+select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+input[type="text"]:focus,
+select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1.5rem;
+    padding-right: 2.5rem;
+}
+
+/* ===== BUTTON STYLING (Tasks 6.2, 6.3) ===== */
+.button-group {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    flex: 1;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background: #e0e0e0;
+    color: #333;
+    flex: 1;
+}
+
+.btn-secondary:hover {
+    background: #d0d0d0;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: #ff6b6b;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #ff5252;
+    transform: translateY(-2px);
+}
+
+.btn-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    flex: none;
+}
+
+/* ===== RESULT DISPLAY (Task 6.4) ===== */
+.result-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+}
+
+.result-display {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.calculation-summary {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.result-value {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.result-value .label {
+    font-weight: 600;
+}
+
+.result-value .value {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+/* ===== ERROR MESSAGES (Task 6.5) ===== */
+.error-message {
+    background: #fee;
+    border: 2px solid #ff6b6b;
+    border-radius: 4px;
+    padding: 1rem;
+    color: #c92a2a;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* ===== HISTORY PANEL (Task 6.6) ===== */
+.history-toggle-wrapper {
+    text-align: center;
+}
+
+.history-panel {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    max-height: 500px;
+    overflow-y: auto;
+    grid-column: 2;
+    grid-row: 1 / 4;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #667eea;
+}
+
+.history-header h2 {
+    margin: 0;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.history-entry {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 0.75rem;
+    font-size: 0.95rem;
+    word-break: break-word;
+}
+
+.history-entry:hover {
+    background: #f0f0f0;
+    border-color: #667eea;
+}
+
+.empty-message {
+    text-align: center;
+    color: #999;
+    padding: 1rem 0;
+    font-style: italic;
+}
+
+/* ===== RESPONSIVE DESIGN (Tasks 6.7, 6.8) ===== */
+@media (max-width: 768px) {
+    html {
+        font-size: 14px;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    main {
+        padding: 1.5rem;
+    }
+    
+    .calculator-section {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .history-panel {
+        grid-column: 1;
+        grid-row: auto;
+        max-height: 300px;
+    }
+    
+    .calculator-form {
+        padding: 1.5rem;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+    
+    legend {
+        font-size: 1rem;
+    }
+    
+    .result-value .value {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    html {
+        font-size: 13px;
+    }
+    
+    header h1 {
+        font-size: 1.5rem;
+        padding: 1.5rem 1rem;
+    }
+    
+    main {
+        padding: 1rem;
+    }
+    
+    body {
+        padding: 0.5rem;
+    }
+    
+    .calculator-form {
+        padding: 1rem;
+    }
+    
+    input[type="text"],
+    select {
+        padding: 0.65rem;
+        font-size: 16px;
+    }
+    
+    .btn {
+        padding: 0.65rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .result-value {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .result-value .value {
+        font-size: 1.8rem;
+    }
+    
+    .history-panel {
+        max-height: 250px;
+    }
+    
+    .history-entry {
+        font-size: 0.85rem;
+        padding: 0.5rem;
+    }
+}
+
+/* ===== LOADING STATE ===== */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+}

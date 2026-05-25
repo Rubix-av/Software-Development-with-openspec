@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="calculator-section">
+    <div class="calculator-wrapper">
+        <!-- Calculator Form (Task 5.2) -->
+        <form id="calculator-form" class="calculator-form">
+            <fieldset>
+                <legend>Perform Calculation</legend>
+                
+                <!-- First Operand (Task 5.2, 5.6) -->
+                <div class="form-group">
+                    <label for="operand1">First Number:</label>
+                    <input 
+                        type="text" 
+                        id="operand1" 
+                        name="operand1" 
+                        placeholder="Enter first number"
+                        aria-label="First operand"
+                        required
+                    >
+                </div>
+                
+                <!-- Operator Selection (Task 5.2) -->
+                <div class="form-group">
+                    <label for="operator">Operation:</label>
+                    <select id="operator" name="operator" aria-label="Arithmetic operator" required>
+                        <option value="">-- Select Operation --</option>
+                        <option value="+">Addition (+)</option>
+                        <option value="-">Subtraction (-)</option>
+                        <option value="*">Multiplication (×)</option>
+                        <option value="/">Division (÷)</option>
+                    </select>
+                </div>
+                
+                <!-- Second Operand (Task 5.2, 5.6) -->
+                <div class="form-group">
+                    <label for="operand2">Second Number:</label>
+                    <input 
+                        type="text" 
+                        id="operand2" 
+                        name="operand2" 
+                        placeholder="Enter second number"
+                        aria-label="Second operand"
+                        required
+                    >
+                </div>
+                
+                <!-- Buttons -->
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary" id="calculate-btn">Calculate</button>
+                    <button type="button" class="btn btn-secondary" id="clear-btn">Clear</button>
+                </div>
+            </fieldset>
+        </form>
+        
+        <!-- Error Message Section (Task 5.4) -->
+        <div id="error-message" class="error-message" style="display: none;" role="alert"></div>
+        
+        <!-- Result Display Section (Task 5.3) -->
+        <div id="result-section" class="result-section" style="display: none;">
+            <div class="result-display">
+                <div class="calculation-summary">
+                    <span id="result-calculation"></span>
+                </div>
+                <div class="result-value">
+                    <span class="label">Result:</span>
+                    <span id="result-value" class="value"></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- History Toggle Button -->
+        <div class="history-toggle-wrapper">
+            <button type="button" class="btn btn-secondary" id="toggle-history-btn">Show History</button>
+        </div>
+    </div>
+    
+    <!-- History Panel (Task 5.5) -->
+    <aside id="history-panel" class="history-panel" style="display: none;">
+        <div class="history-header">
+            <h2>Calculation History</h2>
+            <button type="button" class="btn btn-small btn-danger" id="clear-history-btn">Clear History</button>
+        </div>
+        
+        <div id="history-list" class="history-list">
+            {% if history %}
+                {% for entry in history | reverse %}
+                    <div class="history-entry">
+                        {{ entry.operand1 }} {{ entry.operator }} {{ entry.operand2 }} = <strong>{{ entry.result }}</strong>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty-message">No calculations yet</p>
+            {% endif %}
+        </div>
+    </aside>
+</section>
+{% endblock %}
